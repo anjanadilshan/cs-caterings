@@ -1,0 +1,467 @@
+:root {
+    --desktop-forest: #10231c;
+    --desktop-deep-green: #172c23;
+    --desktop-gold: #d6a52c;
+    --desktop-white: #ffffff;
+    --desktop-gray: #f3f5f2;
+    --desktop-muted: #b7c2bb;
+    --desktop-border: rgba(243, 245, 242, 0.13);
+}
+
+html.desktop-app-login,
+html.desktop-app-login body.admin-page {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    background: var(--desktop-forest);
+    color: var(--desktop-white);
+}
+
+html.desktop-app-login body.admin-page {
+    position: relative;
+    display: grid;
+    grid-template-columns: 45% minmax(0, 55%);
+    font-family: Inter, Arial, sans-serif;
+}
+
+html.desktop-app-login body.admin-page::before {
+    position: fixed;
+    z-index: 0;
+    inset: 0 55% 0 0;
+    content: "";
+    background-image:
+        linear-gradient(180deg, rgba(7, 19, 14, 0.08) 25%, rgba(7, 19, 14, 0.65) 100%),
+        linear-gradient(90deg, rgba(8, 19, 14, 0.14), rgba(8, 19, 14, 0.06)),
+        url("../Assests/Elegant Buffet with Grilled Chicken.png");
+    background-position: center;
+    background-size: cover;
+}
+
+html.desktop-app-login body.admin-page::after {
+    position: fixed;
+    z-index: 1;
+    top: -12vh;
+    left: calc(45% - 112px);
+    width: 224px;
+    height: 124vh;
+    border-left: 2px solid rgba(214, 165, 44, 0.75);
+    border-radius: 50%;
+    background: var(--desktop-forest);
+    box-shadow: -10px 0 24px rgba(8, 19, 14, 0.16);
+    content: "";
+    pointer-events: none;
+}
+
+html.desktop-app-login body.admin-page > header {
+    position: fixed;
+    z-index: 3;
+    top: 0;
+    right: 0;
+    display: block;
+    width: 55%;
+    padding: 14px clamp(28px, 4vw, 62px);
+    background: transparent;
+}
+
+html.desktop-app-login .header-container {
+    display: flex;
+    max-width: none;
+    justify-content: flex-end;
+}
+
+html.desktop-app-login .admin-brand {
+    display: none;
+}
+
+html.desktop-app-login .admin-nav-links {
+    display: none;
+}
+
+html.desktop-app-login .admin-shell {
+    z-index: 2;
+    grid-column: 2;
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    min-width: 0;
+    max-width: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(14px, 2.2vh, 24px);
+    margin: 0;
+    padding: clamp(82px, 10vh, 106px) clamp(30px, 5.3vw, 82px) 30px;
+    overflow-y: auto;
+    background: transparent;
+}
+
+html.desktop-app-login .desktop-branding {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: clamp(8px, 1vh, 14px);
+}
+
+html.desktop-app-login .desktop-brand-mark {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    place-items: center;
+    border: 1px solid rgba(214, 165, 44, 0.65);
+    border-radius: 16px 16px 16px 5px;
+    background: linear-gradient(145deg, rgba(214, 165, 44, 0.2), rgba(214, 165, 44, 0.04));
+    color: var(--desktop-gold);
+    font: 600 20px Cinzel, Georgia, serif;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+html.desktop-app-login .desktop-brand-name {
+    margin: 0;
+    color: var(--desktop-white);
+    font: 600 21px Cinzel, Georgia, serif;
+    letter-spacing: 0.04em;
+}
+
+html.desktop-app-login .desktop-brand-name span {
+    color: var(--desktop-gold);
+}
+
+html.desktop-app-login .desktop-brand-subtitle {
+    margin: 5px 0 0;
+    color: #c0c9c2;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+html.desktop-app-login .admin-heading {
+    display: block;
+    margin: 0;
+}
+
+html.desktop-app-login .admin-eyebrow {
+    margin: 0 0 9px;
+    color: var(--desktop-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+}
+
+html.desktop-app-login .admin-heading h1 {
+    margin: 0;
+    color: var(--desktop-white);
+    font: 600 clamp(32px, 3vw, 46px)/1.12 Cinzel, Georgia, serif;
+    letter-spacing: -0.025em;
+}
+
+html.desktop-app-login .admin-heading p:not(.admin-eyebrow) {
+    margin: 12px 0 0;
+    color: var(--desktop-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+html.desktop-app-login .auth-panel {
+    width: min(100%, 520px);
+    max-width: 520px;
+    padding: clamp(20px, 2.7vw, 30px);
+    border: 1px solid var(--desktop-border);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(23, 44, 35, 0.96), rgba(16, 35, 28, 0.98));
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(12px);
+}
+
+html.desktop-app-login .admin-auth-tabs {
+    grid-template-columns: 1fr 1fr;
+    margin: calc(clamp(20px, 2.7vw, 30px) * -1) calc(clamp(20px, 2.7vw, 30px) * -1) 22px;
+    padding: 8px;
+    border-bottom: 1px solid var(--desktop-border);
+}
+
+html.desktop-app-login .admin-auth-tab {
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    color: #aebbb2;
+    font-size: 13px;
+    transition: color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+html.desktop-app-login .admin-auth-tab.active {
+    background: rgba(214, 165, 44, 0.13);
+    color: #f0c65d;
+    box-shadow: inset 0 0 0 1px rgba(214, 165, 44, 0.24);
+}
+
+html.desktop-app-login .admin-form {
+    gap: 12px;
+}
+
+html.desktop-app-login .desktop-field {
+    display: grid;
+    gap: 8px;
+}
+
+html.desktop-app-login .desktop-field label,
+html.desktop-app-login .admin-form > label {
+    margin: 0;
+    color: #e4e9e5;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+html.desktop-app-login .desktop-input-wrap {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+}
+
+html.desktop-app-login .desktop-field-icon {
+    position: absolute;
+    left: 15px;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #9daea3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+    pointer-events: none;
+}
+
+html.desktop-app-login .desktop-input-wrap input,
+html.desktop-app-login .admin-form input:not([type="checkbox"]),
+html.desktop-app-login .admin-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    box-sizing: border-box;
+    padding: 0 15px;
+    border: 1px solid rgba(243, 245, 242, 0.16);
+    border-radius: 11px;
+    background: rgba(8, 23, 17, 0.72);
+    color: var(--desktop-white);
+    font: 400 13px Inter, Arial, sans-serif;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+html.desktop-app-login .admin-form .desktop-input-wrap input {
+    padding-left: 45px;
+}
+
+html.desktop-app-login .admin-form .desktop-input-wrap input#admin-password {
+    padding-right: 48px;
+}
+
+html.desktop-app-login .desktop-input-wrap input::placeholder,
+html.desktop-app-login .admin-form input::placeholder {
+    color: #829188;
+}
+
+html.desktop-app-login .desktop-input-wrap input:focus,
+html.desktop-app-login .admin-form input:focus,
+html.desktop-app-login .admin-form textarea:focus {
+    border-color: rgba(214, 165, 44, 0.86);
+    outline: none;
+    background: rgba(8, 23, 17, 0.94);
+    box-shadow: 0 0 0 3px rgba(214, 165, 44, 0.12);
+}
+
+html.desktop-app-login .password-toggle {
+    position: absolute;
+    right: 8px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #aab7ae;
+    cursor: pointer;
+    transition: color 160ms ease, background 160ms ease;
+}
+
+html.desktop-app-login .password-toggle:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--desktop-gold);
+}
+
+html.desktop-app-login .password-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+}
+
+html.desktop-app-login .password-toggle .eye-closed,
+html.desktop-app-login .password-toggle[aria-pressed="true"] .eye-open {
+    display: none;
+}
+
+html.desktop-app-login .password-toggle[aria-pressed="true"] .eye-closed {
+    display: block;
+}
+
+html.desktop-app-login .admin-primary {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 9px;
+    border: 1px solid rgba(245, 211, 126, 0.42);
+    border-radius: 11px;
+    background: linear-gradient(135deg, #e2b43e, #c89520);
+    color: #18251d;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 8px 22px rgba(214, 165, 44, 0.15);
+    transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+
+html.desktop-app-login .admin-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 12px 26px rgba(214, 165, 44, 0.22);
+}
+
+html.desktop-app-login .admin-primary:disabled {
+    transform: none;
+    cursor: wait;
+    opacity: 0.66;
+}
+
+html.desktop-app-login .admin-status {
+    margin: 10px 0 0;
+    color: #b4c1b8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+html.desktop-app-login .approval-note {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--desktop-border);
+    color: #abb8af;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+html.desktop-app-login .admin-status.error {
+    color: #ffaaa0;
+}
+
+html.desktop-app-login .admin-status.success {
+    color: #a9d7ad;
+}
+
+html.desktop-app-login :focus-visible {
+    outline: 2px solid var(--desktop-gold);
+    outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+    html.desktop-app-login body.admin-page {
+        grid-template-columns: 40% minmax(0, 60%);
+    }
+
+    html.desktop-app-login body.admin-page::before {
+        right: 60%;
+    }
+
+    html.desktop-app-login body.admin-page::after {
+        left: calc(40% - 100px);
+        width: 200px;
+    }
+
+    html.desktop-app-login body.admin-page > header {
+        width: 60%;
+    }
+
+    html.desktop-app-login .admin-shell {
+        padding-inline: 30px;
+    }
+}
+
+@media (max-height: 760px) {
+    html.desktop-app-login .admin-shell {
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 82px 30px 20px;
+    }
+
+    html.desktop-app-login .desktop-brand-mark {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+    }
+
+    html.desktop-app-login .desktop-branding {
+        margin-bottom: 0;
+    }
+
+    html.desktop-app-login .auth-panel {
+        padding: 20px;
+    }
+
+    html.desktop-app-login .admin-auth-tabs {
+        margin: -20px -20px 15px;
+    }
+}
+
+@media (max-width: 760px) {
+    html.desktop-app-login,
+    html.desktop-app-login body.admin-page {
+        height: auto;
+        min-height: 100%;
+        overflow: auto;
+    }
+
+    html.desktop-app-login body.admin-page {
+        display: block;
+    }
+
+    html.desktop-app-login body.admin-page > header {
+        position: relative;
+        width: 100%;
+        padding: 12px 18px;
+    }
+
+    html.desktop-app-login .admin-nav-links {
+        justify-content: center;
+    }
+
+    html.desktop-app-login body.admin-page::before {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 270px;
+        background-position: center 48%;
+    }
+
+    html.desktop-app-login body.admin-page::after {
+        display: none;
+    }
+
+    html.desktop-app-login .admin-shell {
+        min-height: 100vh;
+        height: auto;
+        justify-content: center;
+        padding: 44px 20px;
+    }
+
+    html.desktop-app-login .desktop-branding {
+        padding: 18px;
+        border: 1px solid rgba(243, 245, 242, 0.12);
+        border-radius: 16px;
+        background: rgba(16, 35, 28, 0.82);
+        backdrop-filter: blur(10px);
+    }
+}

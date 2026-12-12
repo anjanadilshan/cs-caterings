@@ -1,0 +1,16 @@
+{
+  "name": "cs-catering-admin-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electron desktop shell for the CS Catering administrator dashboard.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^39.2.7"
+  },
+  "allowScripts": {
+    "electron@39.8.10": true
+  }
+}

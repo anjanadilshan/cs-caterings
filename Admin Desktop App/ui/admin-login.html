@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign In | CS Catering</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="admin.css">
+    <script>
+        if (window.location.protocol === 'file:' || new URLSearchParams(window.location.search).get('desktop') === '1') {
+            document.documentElement.classList.add('desktop-app-login');
+            const desktopStyles = document.createElement('link');
+            desktopStyles.rel = 'stylesheet';
+            desktopStyles.href = 'admin-login.css';
+            document.head.append(desktopStyles);
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <header>
+        <nav class="header-container">
+                <a class="company-name admin-brand" href="../../index.html">CS <span class="accent">CATERING</span></a>
+            <div class="admin-nav-links">
+                <a class="nav-btn" href="../../menu.html">Rental items</a>
+                <a class="nav-btn" href="../../store.html">Cleaning store</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-shell">
+        <div class="desktop-branding" aria-label="CS Catering Management System">
+            <span class="desktop-brand-mark" aria-hidden="true">CS</span>
+            <div>
+                <p class="desktop-brand-name">CS <span>CATERING</span></p>
+                <p class="desktop-brand-subtitle">CATERING MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
+        <div class="admin-heading">
+            <div>
+                <p class="admin-eyebrow">SECURE ADMIN ACCESS</p>
+                <h1 id="auth-title">Admin Login</h1>
+                <p id="auth-description">Sign in to manage rentals, items and operations.</p>
+            </div>
+        </div>
+        <section class="admin-panel auth-panel">
+            <nav class="admin-auth-tabs" role="tablist" aria-label="Admin account options">
+                <button id="login-tab" class="admin-auth-tab active" type="button" role="tab" aria-selected="true">Login</button>
+                <button id="register-tab" class="admin-auth-tab" type="button" role="tab" aria-selected="false">Register</button>
+            </nav>
+            <form id="admin-login-form" class="admin-form">
+                <div class="desktop-field">
+                    <label for="admin-email">Email address</label>
+                    <div class="desktop-input-wrap">
+                        <svg class="desktop-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect><path d="m4.5 7 7.5 5.5L19.5 7"></path></svg>
+                        <input id="admin-email" type="email" autocomplete="username" placeholder="name@company.com" required>
+                    </div>
+                </div>
+                <div class="desktop-field">
+                    <label for="admin-password">Password</label>
+                    <div class="desktop-input-wrap">
+                        <svg class="desktop-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="M12 14v2"></path></svg>
+                        <input id="admin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                        <button id="toggle-admin-password" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                            <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+                            <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15 15 0 0 1-3 3.6M6.2 6.2C3.8 7.8 2.5 12 2.5 12s3.4 6 9.5 6c1 0 1.9-.2 2.8-.5"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <button id="login-button" class="admin-primary" type="submit">Sign in</button>
+            </form>
+            <form id="admin-register-form" class="admin-form hidden">
+                <label for="admin-name">Full name</label>
+                <input id="admin-name" type="text" autocomplete="name" minlength="2" required>
+                <label for="admin-register-email">Email</label>
+                <input id="admin-register-email" type="email" autocomplete="email" required>
+                <label for="admin-register-password">Password</label>
+                <input id="admin-register-password" type="password" autocomplete="new-password" minlength="6" required>
+                <button id="register-button" class="admin-primary" type="submit">Register</button>
+            </form>
+            <p id="admin-login-status" class="admin-status" role="status" aria-live="polite"></p>
+            <p id="approval-note" class="approval-note hidden">Registration does not grant dashboard access. An existing administrator must approve the account.</p>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../assets/js/supabase-client.js"></script>
+    <script src="../desktop-login-preferences.js"></script>
+    <script src="admin-login.js"></script>
+    <script>
+        const passwordInput = document.getElementById('admin-password');
+        const passwordToggle = document.getElementById('toggle-admin-password');
+        passwordToggle.addEventListener('click', () => {
+            const visible = passwordInput.type === 'password';
+            passwordInput.type = visible ? 'text' : 'password';
+            passwordToggle.setAttribute('aria-pressed', String(visible));
+            passwordToggle.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+        });
+    </script>
+</body>
+</html>
