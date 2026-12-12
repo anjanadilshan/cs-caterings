@@ -23,8 +23,12 @@ const signInTab = document.getElementById('signin-tab');
 const signUpTab = document.getElementById('signup-tab');
 const continueButton = document.getElementById('continue-button');
 const backLink = document.querySelector('.back-link');
+const desktopAppMode = window.location.protocol === 'file:';
+if (desktopAppMode) {
+    continueButton.textContent = 'Continue application';
+    document.getElementById('signout-button').hidden = true;
+}
 const allowedReturnPaths = new Set(['/index.html', '/about.html', '/menu.html', '/store.html', '/contact.html']);
-
 function getWebsiteDestination() {
     const candidates = [
         new URLSearchParams(window.location.search).get('returnTo'),

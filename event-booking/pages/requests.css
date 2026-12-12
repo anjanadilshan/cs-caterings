@@ -4,3 +4,4 @@
 .site-header .header-nav{gap:10px}.site-header .nav-btn{display:flex;align-items:center;padding:10px 15px;background:rgba(255,255,255,.1);color:white;border-radius:25px;font-size:13px;text-decoration:none;transition:all .4s ease}.site-header .nav-btn span{max-width:180px;overflow:visible;opacity:1;white-space:nowrap;margin-left:8px;transition:color .4s ease}.site-header .nav-btn:hover span,.site-header .nav-btn.active span{max-width:130px;margin-left:8px;opacity:1}.site-header .nav-btn:hover,.site-header .nav-btn.active{background:var(--gold);color:#111}.site-header .nav-btn i{font-size:13px}@media(max-width:580px){.site-header .header-nav{gap:7px}.site-header .nav-btn{padding:8px 10px;font-size:12px}}
 
 @media (max-width: 850px) { .site-header { flex-wrap: wrap; padding-block: 12px; } .site-header nav, .site-header .header-nav { flex: 1 0 100%; max-width: none; justify-content: center; flex-wrap: wrap; gap: 7px; } }
+

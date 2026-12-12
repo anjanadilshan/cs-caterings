@@ -20,13 +20,14 @@ body {
 
 .site-tabs {
     position: absolute;
-    top: 24px;
-    right: max(28px, calc((100% - 920px) / 2));
+    top: 20px;
+    right: clamp(20px, 4vw, 64px);
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
-    max-width: 70%;
+    max-width: calc(100% - 200px);
+    z-index: 2;
 }
 
 .site-tabs a {
@@ -46,21 +47,21 @@ body {
 
 @media (max-width: 760px) {
     .site-tabs { position: relative; top: auto; right: auto; max-width: none; justify-content: center; padding: 14px 12px 0; }
-    .brand { top: 70px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
-    .login-layout { padding-top: 90px; }
+    .brand { position: static; transform: none; display: block; width: fit-content; margin: 0 auto 18px; white-space: nowrap; }
+    .login-layout { min-height: auto; padding: 24px 12px 32px; }
 }
 
 .login-layout {
     min-height: 100vh;
     display: grid;
     place-items: center;
-    padding: 32px 18px;
+    padding: 96px 18px 36px;
 }
 
 .brand {
     position: absolute;
     top: 28px;
-    left: max(28px, calc((100% - 920px) / 2));
+    left: clamp(20px, 4vw, 64px);
     color: var(--text);
     font-family: Cinzel, serif;
     font-size: 18px;
@@ -106,6 +107,7 @@ input:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px r
 .signed-in-panel .message { margin-top: 8px; }
 .continue-button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; margin-top: 12px; border-radius: 8px; background: var(--gold); color: #1c211c; font-weight: 600; text-decoration: none; }
 .continue-button:hover { background: #e1bd78; }
+.desktop-app-account #signout-button { display: none !important; }
 .secondary-button { width: 100%; background: transparent; color: var(--gold); border: 1px solid var(--gold); }
 .privacy-note { margin: 24px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; text-align: center; }
 .hidden { display: none !important; }

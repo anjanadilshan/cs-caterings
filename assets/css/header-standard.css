@@ -1,0 +1,155 @@
+:root {
+    --site-header-height: 86px;
+    --site-header-control-height: 44px;
+}
+
+body > header:not(.about-hero) {
+    box-sizing: border-box;
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    isolation: isolate;
+    width: 100%;
+    height: var(--site-header-height);
+    min-height: var(--site-header-height);
+    max-height: var(--site-header-height);
+    align-items: center;
+    padding: 0 clamp(14px, 3vw, 44px);
+}
+
+body > header:not(.about-hero) > .header-container {
+    display: flex;
+    width: min(100%, 1600px);
+    height: 100%;
+    min-height: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 1.2vw, 18px);
+    margin: 0 auto;
+}
+
+body > header:not(.about-hero) .header-nav,
+body > header:not(.about-hero) > nav:not(.header-container) {
+    box-sizing: border-box;
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+body > header:not(.about-hero) .header-nav::-webkit-scrollbar,
+body > header:not(.about-hero) > nav:not(.header-container)::-webkit-scrollbar {
+    display: none;
+}
+
+body > header:not(.about-hero) .nav-btn,
+body > header:not(.about-hero) nav > a {
+    box-sizing: border-box;
+    display: inline-flex;
+    height: var(--site-header-control-height);
+    min-height: var(--site-header-control-height);
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+body > header:not(.about-hero) .logo {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+}
+
+body > header.site-header {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+body > header.site-header > .brand {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+body > header.site-header > .brand img {
+    width: 48px;
+    height: 48px;
+}
+
+body > header.site-header > nav {
+    flex: 1 1 auto;
+}
+
+body > nav.site-tabs {
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    width: 100%;
+    height: var(--site-header-height);
+    max-width: none;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0 clamp(14px, 3vw, 44px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: #0a0a0a;
+    scrollbar-width: none;
+}
+
+body > nav.site-tabs::-webkit-scrollbar { display: none; }
+body > nav.site-tabs a {
+    box-sizing: border-box;
+    display: inline-flex;
+    height: var(--site-header-control-height);
+    flex: 0 0 auto;
+    align-items: center;
+    padding: 0 14px;
+    line-height: 1;
+}
+
+@media (max-width: 900px) {
+    body > header:not(.about-hero) > .header-container { flex-wrap: nowrap; gap: 10px; }
+    body > header:not(.about-hero) > .header-container > .center { display: none; }
+    body > header:not(.about-hero) .header-nav,
+    body > header:not(.about-hero) > nav:not(.header-container) { flex: 1 1 auto; justify-content: flex-start; }
+    body > header.site-header > nav { justify-content: flex-end; }
+    body.home-page > header > .header-container,
+    body.admin-page > header > .header-container,
+    body.store-page > header > .header-container { flex-wrap: nowrap; }
+    body.home-page > header .header-nav,
+    body.admin-page > header .header-nav,
+    body.store-page > header .header-nav { flex: 1 1 auto; justify-content: flex-start; }
+    body.store-page > header > .header-container { align-items: center; }
+}
+
+@media (max-width: 600px) {
+    body > header:not(.about-hero) { padding-inline: 10px; }
+    body > header.site-header { gap: 8px; padding-inline: 10px; }
+    body.home-page > header > .header-container,
+    body.admin-page > header > .header-container,
+    body.store-page > header > .header-container { justify-content: space-between; }
+    body > header:not(.about-hero) .nav-btn,
+    body > header:not(.about-hero) nav > a,
+    body > nav.site-tabs a { padding-inline: 11px; font-size: 12px; }
+    body > nav.site-tabs { justify-content: flex-start; padding-inline: 10px; }
+}

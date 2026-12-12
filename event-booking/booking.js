@@ -1,7 +1,5 @@
 (() => {
   const client = window.csSupabase;
-  const isAdminPreview = new URLSearchParams(window.location.search).get('adminPreview') === '1';
-  if (isAdminPreview) document.documentElement.classList.add('admin-form-preview');
   const form = document.getElementById('bookingForm');
   const steps = [...document.querySelectorAll('.form-step')];
   const markers = [...document.querySelectorAll('[data-step-marker]')];
@@ -21,7 +19,7 @@
   const money = amount => amount == null ? 'Price to be quoted' : new Intl.NumberFormat('en-LK', { style: 'currency', currency: 'LKR' }).format(Number(amount));
   function message(text, type = 'error') { notice.textContent = text; notice.className = `notice show ${type}`; notice.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   function clearMessage() { notice.textContent = ''; notice.className = 'notice'; }
-  function showStep(index, notifyParent = true) {
+  function showStep(index) {
     currentStep = index;
     steps.forEach((step, i) => step.classList.toggle('active', i === index));
     markers.forEach((marker, i) => { marker.classList.toggle('active', i === index); marker.classList.toggle('done', i < index); });
@@ -29,7 +27,6 @@
     nextButton.hidden = index === steps.length - 1;
     if (index === 5) renderSummary();
     clearMessage();
-    if(isAdminPreview&&notifyParent&&window.parent!==window)window.parent.postMessage({type:'cs-customer-preview-step',step:index},location.origin);
     document.querySelector('.step-layout').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function validateStep(index) {
@@ -59,10 +56,8 @@
   nextButton.addEventListener('click', () => { if (validateStep(currentStep)) showStep(currentStep + 1); });
   previousButton.addEventListener('click', () => showStep(Math.max(0, currentStep - 1)));
   markers.forEach(marker => marker.addEventListener('click', () => { const target = Number(marker.dataset.stepMarker); if (target < currentStep) showStep(target); }));
-  if(isAdminPreview)window.addEventListener('message',event=>{if(event.origin===location.origin&&event.data?.type==='cs-admin-preview-step')showStep(Number(event.data.step),false);});
 
   async function loadProfile() {
-    if(isAdminPreview){document.getElementById('accountHint').textContent='Admin preview of the customer form. Submitting is disabled.';return;}
     if (!client) return;
     const { data: { user } = {} } = await client.auth.getUser();
     signedInUser = user || null;
@@ -298,7 +293,6 @@
 
   async function submitBooking(event) {
     event.preventDefault(); clearMessage();
-    if(isAdminPreview){message('This is a preview. Booking requests cannot be submitted from the admin preview.','success');return;}
     if (!validateStep(0) || !validateStep(1) || !validateStep(2)) { const invalid = steps.findIndex((_, i) => !validateStep(i)); showStep(Math.max(0, invalid)); return; }
     const currentBill = calculateBill();
     if (currentBill.incomplete) { message('Some selected prices are not available yet. Please contact CS Catering before submitting this request.'); showStep(5); return; }
@@ -326,12 +320,9 @@
     }
   }
   form.addEventListener('submit', submitBooking);
-  if(isAdminPreview){const previewSubmit=document.getElementById('submitBooking');if(previewSubmit){previewSubmit.disabled=true;previewSubmit.textContent='Preview only â€” submission disabled';}}
   form.elements.event_date.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   form.elements.event_date.addEventListener('change', () => { form.elements.event_date.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); });
   if (!client) message('Supabase could not be initialized. Reload the page or contact the site administrator.');
-  if(isAdminPreview)showStep(0);
   Promise.allSettled([loadProfile().catch(error => console.warn('Profile lookup failed:', error)), loadRentals(), loadFormOptions(), loadFormLayouts(), loadShopDetails()]).then(()=>{
-    if(isAdminPreview&&window.parent!==window)window.parent.postMessage({type:'cs-customer-preview-ready'},location.origin);
   });
 })();
